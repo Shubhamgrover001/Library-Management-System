@@ -1956,6 +1956,7 @@ function triggerSplash() {
   };
   video.onended = finish; video.onerror = finish;
   const src = video.querySelector('source'); if (src) src.onerror = finish; // video file missing
+  if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) { finish(); return; } // it already failed before the handler above was set
   try { video.currentTime = 0; const p = video.play(); if (p && p.catch) p.catch(finish); } catch (e) { finish(); }
   setTimeout(finish, 4500);
 }
